@@ -46,19 +46,19 @@ return {
 			defaults = {
 				buffer_previewer_maker = new_maker,
 				vimgrep_arguments = vimgrep_arguments,
-			file_ignore_patterns = {
-				"node_modules",
-				"%_cache",
-				".git/",
-				"site_libs",
-				".venv",
-			},
-			layout_strategy = "flex",
-			sorting_strategy = "ascending",
-			layout_config = {
-				prompt_position = "top",
-			},
-			mappings = require("core.keymaps").telescope(actions),
+				file_ignore_patterns = {
+					"node_modules",
+					"%_cache",
+					".git/",
+					"site_libs",
+					".venv",
+				},
+				layout_strategy = "flex",
+				sorting_strategy = "ascending",
+				layout_config = {
+					prompt_position = "top",
+				},
+				mappings = require("core.keymaps").telescope(actions),
 			},
 
 			pickers = {

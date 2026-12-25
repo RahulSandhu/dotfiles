@@ -35,7 +35,7 @@ grid.linestyle : -
 # Draw a framed legend
 legend.frameon : True
 legend.edgecolor : black
-legend.loc : best
+legend.loc : upper right
 
 # Always save as 'tight'
 savefig.bbox : tight

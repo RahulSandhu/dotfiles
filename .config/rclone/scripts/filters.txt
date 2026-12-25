@@ -27,7 +27,6 @@
 - /.rbenv/**
 - /.renv/**
 - /.ssh/**
-- /.steam/**
 - /.swt/**
 - /.texlive/**
 - /.thunderbird/**
@@ -35,8 +34,6 @@
 - /.pdfbox.cache
 - /.python_history
 - /.smbcredentials
-- /.steampath
-- /.steampid
 - /.wget-hsts
 - /.zcompdump
 - /.zshenv

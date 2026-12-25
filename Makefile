@@ -1,15 +1,15 @@
-STOW_DIR := $(dir $(CURDIR))
-STOW_PKG := $(notdir $(CURDIR))
-PKG_DIR  := docs/resources
+STOW_DIR = $(dir $(CURDIR))
+STOW_PKG = $(notdir $(CURDIR))
+PKG_DIR  = docs/resources
 
 .PHONY: help all sync-packages install
 
 help:
 	@echo "Available targets:"
-	@echo " make help          - Show available targets"
-	@echo " make all           - Run the full workflow"
+	@echo " make help - Show available targets"
+	@echo " make all - Run the full workflow"
 	@echo " make sync-packages - Save package lists"
-	@echo " make install       - Install dotfiles"
+	@echo " make install - Install dotfiles"
 
 all:
 	@$(MAKE) --no-print-directory sync-packages

@@ -6,21 +6,23 @@ return {
 	build = ":TSUpdate",
 	config = function()
 		-- Explicitly install parsers on first startup (sync, returns instantly once done)
-		require("nvim-treesitter").install({
-			"r",
-			"rnoweb",
-			"python",
-			"go",
-			"sql",
-			"matlab",
-			"markdown",
-			"markdown_inline",
-			"yaml",
-			"bash",
-			"lua",
-			"latex",
-			"vim",
-		}):wait(300000)
+		require("nvim-treesitter")
+			.install({
+				"r",
+				"rnoweb",
+				"python",
+				"go",
+				"sql",
+				"matlab",
+				"markdown",
+				"markdown_inline",
+				"yaml",
+				"bash",
+				"lua",
+				"latex",
+				"vim",
+			})
+			:wait(300000)
 
 		-- Enable treesitter features per filetype
 		vim.api.nvim_create_autocmd("FileType", {

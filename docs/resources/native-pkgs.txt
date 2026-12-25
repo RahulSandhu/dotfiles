@@ -27,7 +27,6 @@ dnsmasq
 docker
 docker-compose
 dosfstools
-drawio-desktop
 dua-cli
 duf
 e2fsprogs

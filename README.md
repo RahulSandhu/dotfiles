@@ -60,7 +60,7 @@ The color scheme is inspired by the **Framework 12 Sage** laptop.
       </tr>
       <tr align="left">
         <td align="left">Olive green</td>
-        <td align="left"><code>#4a5d46</code></td>
+        <td align="left"><code>#445c3d</code></td>
         <td align="left">Focused borders, indicators</td>
       </tr>
       <tr align="left">
@@ -78,27 +78,31 @@ The color scheme is inspired by the **Framework 12 Sage** laptop.
 | ------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | bash          | `.bash_logout`, `.bash_profile`, `.bashrc`           | Minimal interactive Bash shell setup.                                                        |
 | betterbird    | `.config/betterbird/`                                | Email client; toggle script bound in Sway.                                                   |
+| blueman       | `.config/sway/config`                                | Bluetooth applet started as a systemd user service from Sway.                                |
 | clipse        | `.config/clipse/`                                    | Clipboard manager with history.                                                              |
 | galendae      | `.config/galendae/`                                  | Calendar popup launched from Waybar.                                                         |
 | gtrash        | `.config/gtrash/`                                    | Trash wrapper; `rm` aliases put files in trash.                                              |
 | handy         | `.config/handy/`                                     | Offline speech-to-text dictation; toggle script bound to `$mod+o` in Sway.                   |
 | herdr         | `.config/herdr/`                                     | Agent-native terminal multiplexer for AI coding agents.                                      |
 | kitty         | `.config/kitty/`                                     | Terminal emulator with custom colors and font.                                               |
+| matplotlib    | `.config/matplotlib/`                                | Matplotlib defaults (legend position, grid, tight save bounds).                              |
 | neovim        | `.config/nvim/`                                      | Editor with Lazy.nvim plugin manager.                                                        |
 | notse         | `.config/notse/`                                     | Terminal-based note-taking app.                                                              |
 | npm           | `.npmrc`                                             | npm global install prefix.                                                                   |
-| opencode      | `.config/opencode/`                                  | OpenCode AI agent config (OpenRouter, pinned to DeepSeek) + MCP servers.                     |
+| opencode      | `.config/opencode/`                                  | OpenCode AI agent config (OpenRouter using DeepSeek) + MCP servers.                          |
 | powerlevel10k | `.p10k.zsh`                                          | Zsh prompt theme.                                                                            |
 | r             | `.Renviron`, `.Rprofile`                             | R environment and renv setup.                                                                |
-| rclone        | `.config/rclone/`                                    | Backup sync to the homelab (`sync-homelab.sh`) and its filters.                              |
-| sway          | `.config/sway/`, `.zprofile`                         | Wayland tiling window manager; `.zprofile` auto-starts Sway on `tty1`.                       |
+| rclone        | `.config/rclone/`                                    | Homelab backup sync and mount scripts, plus its filters.                                     |
+| sway          | `.config/sway/`, `.zprofile`                         | Wayland tiling window manager; `.zprofile` auto-starts Sway on `tty1`; runs autotiling, workspace renaming and tablet-mode autorotation. |
+| swayidle      | `.config/sway/scripts/screensaver/`                  | Eye screensaver after 10 minutes idle; torn down on resume.                                  |
 | swaync        | `.config/swaync/`                                    | Notification and control center; hosts the Wi-Fi, Bluetooth and Tailscale-first VPN toggles. |
 | swayosd       | `.config/swayosd/`                                   | On-screen display for volume and brightness.                                                 |
 | systemd       | `.config/systemd/user/`                              | User services and timers.                                                                    |
 | terrahour     | `.config/terrahour/`                                 | World clock app; launched from the Waybar clock.                                             |
 | timeshift     | `.config/timeshift/`                                 | System snapshot scheduling.                                                                  |
 | waybar        | `.config/waybar/`                                    | Top bar with workspaces, clock, and custom menu.                                             |
-| wofi          | `.config/wofi/`                                      | Application launcher and screenshot/cast menus.                                              |
+| wofi          | `.config/wofi/`                                      | Launcher plus screenshot, recording and casting menus (grim, slurp, wl-screenrec, wf-recorder, showmethekey, swappy, nwg-displays). |
+| wvkbd         | `.config/sway/config`                                | On-screen keyboard toggled in tablet mode.                                                   |
 | XDG user dirs | `.config/user-dirs.dirs`, `.config/user-dirs.locale` | Default directory names.                                                                     |
 | zathura       | `.config/zathura/`                                   | Minimal PDF reader.                                                                          |
 | zsh           | `.zshrc`, `.zprofile`                                | Main shell with Zinit, aliases, and Wayland env vars.                                        |

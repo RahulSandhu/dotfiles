@@ -1,11 +1,10 @@
 import json
 import sqlite3
 
-from mcp.server.models import InitializationOptions
+import mcp.server.stdio
 import mcp.types as types
 from mcp.server import NotificationOptions, Server
-import mcp.server.stdio
-
+from mcp.server.models import InitializationOptions
 
 server = Server("sqlite_mcp")
 
@@ -18,13 +17,13 @@ def _connect(db_path: str) -> sqlite3.Connection:
 
 @server.list_tools()
 async def handle_list_tools() -> list[types.Tool]:
-    """
-    Tools for SQLite database querying
-    """
     return [
         types.Tool(
             name="query",
-            description="Run a SELECT query against a local SQLite database file and return the rows as JSON.",
+            description=(
+                "Run a SELECT query against a local SQLite database file and return "
+                "the rows as JSON."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -42,7 +41,10 @@ async def handle_list_tools() -> list[types.Tool]:
         ),
         types.Tool(
             name="execute",
-            description="Run an INSERT, UPDATE, or DELETE query against a local SQLite database file and return the number of affected rows.",
+            description=(
+                "Run an INSERT, UPDATE, or DELETE query against a local SQLite "
+                "database file and return the number of affected rows."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -97,9 +99,6 @@ async def handle_list_tools() -> list[types.Tool]:
 async def handle_call_tool(
     name: str, arguments: dict | None
 ) -> list[types.TextContent]:
-    """
-    SQLite database tools
-    """
     if not arguments:
         raise ValueError("Missing arguments")
 
@@ -112,7 +111,9 @@ async def handle_call_tool(
         if not sql:
             raise ValueError("Missing sql")
         if not sql.strip().upper().startswith("SELECT"):
-            raise ValueError("query is for SELECT only; use execute for INSERT/UPDATE/DELETE")
+            raise ValueError(
+                "query is for SELECT only; use execute for INSERT/UPDATE/DELETE"
+            )
         conn = _connect(db_path)
         try:
             cur = conn.execute(sql)
@@ -131,7 +132,9 @@ async def handle_call_tool(
         if not sql:
             raise ValueError("Missing sql")
         if sql.strip().upper().startswith("SELECT"):
-            raise ValueError("execute is for INSERT/UPDATE/DELETE only; use query for SELECT")
+            raise ValueError(
+                "execute is for INSERT/UPDATE/DELETE only; use query for SELECT"
+            )
         conn = _connect(db_path)
         try:
             cur = conn.execute(sql)
@@ -169,9 +172,7 @@ async def handle_call_tool(
             raise ValueError("Invalid table_name")
         conn = _connect(db_path)
         try:
-            rows = conn.execute(
-                f'PRAGMA table_info("{table_name}")'
-            ).fetchall()
+            rows = conn.execute(f'PRAGMA table_info("{table_name}")').fetchall()
             if not rows:
                 return [
                     types.TextContent(
@@ -204,7 +205,6 @@ async def handle_call_tool(
 
 
 async def main():
-    # Run the server using stdin/stdout streams
     async with mcp.server.stdio.stdio_server() as (read_stream, write_stream):
         await server.run(
             read_stream,

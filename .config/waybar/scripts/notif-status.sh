@@ -6,7 +6,7 @@ NOTIFICATION='󰅽'
 ICON='󰅺'
 
 if [ "$count" -gt 0 ]; then
-    echo $NOTIFICATION
+    echo "$NOTIFICATION"
 else
-    echo $ICON
+    echo "$ICON"
 fi

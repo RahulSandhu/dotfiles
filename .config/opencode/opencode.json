@@ -59,11 +59,12 @@
 
   "mcp": {
     "servers": {
-      "brave-search": {
-        "type": "local",
-        "command": ["npx", "-y", "@modelcontextprotocol/server-brave-search"],
-        "environment": {
-          "BRAVE_API_KEY": "{env:BRAVE_SEARCH_KEY}"
+      "apify": {
+        "type": "remote",
+        "url": "https://mcp.apify.com?tools=actors,docs,apify/web-search,apify/web-fetch",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:APIFY_KEY}"
         }
       },
       "consensus": {
@@ -84,11 +85,11 @@
       },
       "pdf-extraction": {
         "type": "local",
-        "command": ["{env:HOME}/.config/opencode/mcp/pdf-extraction-server/.venv/bin/python", "-m", "pdf_extraction"]
+        "command": ["{env:HOME}/.config/opencode/mcps/pdf-extraction-server/.venv/bin/python", "-m", "pdf_extraction"]
       },
       "sqlite": {
         "type": "local",
-        "command": ["{env:HOME}/.config/opencode/mcp/sqlite-server/.venv/bin/python", "-m", "sqlite_mcp"]
+        "command": ["{env:HOME}/.config/opencode/mcps/sqlite-server/.venv/bin/python", "-m", "sqlite_mcp"]
       }
     }
   }

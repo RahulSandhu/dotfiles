@@ -20,6 +20,7 @@
   },
   "animations": true,
   "prompt": {
-    "image_preview": false
-  }
+    "image_preview": true
+  },
+  "plugins": ["./herdr-opencode"]
 }

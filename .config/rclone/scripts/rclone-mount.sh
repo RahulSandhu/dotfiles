@@ -4,7 +4,7 @@
 # Pure mount logic: whether to mount is decided by the caller (the VPN monitor
 # in ~/.config/swaync/scripts/vpn.sh), which mounts when Tailscale is connected
 # and unmounts otherwise.
-# Usage: rclone-mount.sh {music|backup} {mount|unmount}
+# Usage: rclone-mount.sh {music|backup|toshiba} {mount|unmount}
 
 CONFIG="${HOME}/.config/rclone/rclone.conf"
 
@@ -20,7 +20,7 @@ ACTION="${2:-}"
 case "$TARGET" in
     music)
         MOUNT="${HOME}/music"
-        REMOTE="homelab:/srv/music"
+        REMOTE="homelab:/srv/toshiba/music"
         NAME="Music"
         NOTIFY_ID=9986
         OPTS=(--vfs-cache-mode writes)
@@ -31,12 +31,21 @@ case "$TARGET" in
         REMOTE="homelab:/srv/backup"
         NAME="Backup"
         NOTIFY_ID=9987
-        # Read-only: the mirror must never be written to.
-        OPTS=(--read-only --vfs-cache-mode off)
+        # Writable: note that the scheduled mirror sync can overwrite or delete
+        # changes made here.
+        OPTS=(--vfs-cache-mode writes)
+        DIR_CACHE=10m
+        ;;
+    toshiba)
+        MOUNT="${HOME}/public/toshiba"
+        REMOTE="homelab:/srv/toshiba"
+        NAME="Toshiba"
+        NOTIFY_ID=9988
+        OPTS=(--vfs-cache-mode writes)
         DIR_CACHE=10m
         ;;
     *)
-        echo "usage: $0 {music|backup} {mount|unmount}" >&2
+        echo "usage: $0 {music|backup|toshiba} {mount|unmount}" >&2
         exit 2
         ;;
 esac
@@ -122,7 +131,7 @@ case "$ACTION" in
     mount)   mount_target ;;
     unmount) unmount_target ;;
     *)
-        echo "usage: $0 {music|backup} {mount|unmount}" >&2
+        echo "usage: $0 {music|backup|toshiba} {mount|unmount}" >&2
         exit 2
         ;;
 esac

@@ -136,12 +136,13 @@ disconnect_all() {
     stop_openvpn
 }
 
-# Follow the tailnet state for the homelab mounts: mount ~/music and
-# ~/public/homelab when Tailscale is connected, unmount otherwise. The actual
-# mounts are done by ~/.config/rclone/scripts/rclone-mount.sh.
+# Follow the tailnet state for the homelab mounts: mount ~/music,
+# ~/public/homelab and ~/public/toshiba when Tailscale is connected, unmount
+# otherwise. The actual mounts are done by
+# ~/.config/rclone/scripts/rclone-mount.sh.
 homelab_mounts_follow_vpn() {
     local target
-    for target in music backup; do
+    for target in music backup toshiba; do
         # 9>&- : never let the children inherit the monitor's flock fd, or a
         # long-lived rclone would keep /tmp/vpn-monitor.lock held forever.
         case "$1" in
